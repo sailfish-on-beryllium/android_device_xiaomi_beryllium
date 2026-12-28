@@ -27,6 +27,11 @@ TARGET_SCREEN_DENSITY := 440
 
 # Kernel
 TARGET_KERNEL_CONFIG := beryllium_defconfig
+# The LineageOS 22.2 based kernel of the Sailfish port builds with Android
+# clang 19 (r536225). The toolchain directory is expected at
+# prebuilts/clang/host/linux-x86/clang-r536225; the LLVM flags are exported
+# by vendorsetup.sh.
+TARGET_KERNEL_CLANG_VERSION := r536225
 
 # Sailfish OS (hybris-17.1): SELinux enabled, permissive (hadk-faq :322)
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive

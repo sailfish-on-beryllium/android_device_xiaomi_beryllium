@@ -1,0 +1,25 @@
+//
+// Copyright (C) 2026 Jan Jasper de Kroon
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Preloaded into the vendor qcrild by droid-config-beryllium
+// (qcrild_beryllium.rc); droid-hal-beryllium packages it from system/lib64.
+cc_library_shared {
+    name: "libhidlshim_beryllium",
+    srcs: ["hidlshim.c"],
+    // Only what the shim calls: qcrild loads it in the vendor namespace.
+    stl: "none",
+    system_shared_libs: [
+        "libc",
+        "libdl",
+    ],
+    shared_libs: ["liblog"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    compile_multilib: "64",
+}
